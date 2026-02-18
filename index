@@ -1,0 +1,435 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+    <title>PS3 XMB Dashboard</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <style type="text/css">
+        /* RESET DASAR - Kompatibel PS3 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBhMGUyNyIvPjxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMWEyMzU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUwYTFkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==');
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: "SCE PS3 Rodin", "Lucida Grande", Arial, sans-serif;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        
+        /* HEADER - Waktu dan Logo */
+        #header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSI2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJyZ2JhKDAsMjAsNjAsMC45KSIvPjwvc3ZnPg==');
+            border-bottom: 2px solid #00d4ff;
+        }
+        
+        #logo {
+            position: absolute;
+            left: 40px;
+            top: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        #clock {
+            position: absolute;
+            right: 40px;
+            top: 20px;
+            font-size: 18px;
+            color: #ffffff;
+        }
+        
+        /* KATEGORI MENU - Horizontal */
+        #category-bar {
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .category {
+            display: inline-block;
+            width: 120px;
+            height: 80px;
+            margin: 0 20px;
+            text-align: center;
+            vertical-align: top;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        
+        .category.active {
+            opacity: 1;
+        }
+        
+        .cat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 5px;
+            background: #1a3a6a;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            line-height: 60px;
+            font-size: 30px;
+        }
+        
+        .cat-name {
+            font-size: 12px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+        
+        /* ITEMS AREA */
+        #items-container {
+            position: absolute;
+            top: 220px;
+            left: 0;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .item-row {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .item-row.active {
+            display: block;
+        }
+        
+        /* ITEM BOX - Menggunakan TABLE untuk kompatibilitas PS3 */
+        table.items-table {
+            margin: 0 auto;
+            border-collapse: separate;
+            border-spacing: 20px;
+        }
+        
+        td.item-box {
+            width: 200px;
+            height: 120px;
+            background: #0f1a3a;
+            border: 2px solid #1a4a8a;
+            border-radius: 10px;
+            text-align: center;
+            vertical-align: middle;
+            cursor: pointer;
+        }
+        
+        td.item-box:hover {
+            border-color: #00d4ff;
+            background: #1a2a5a;
+        }
+        
+        td.item-box a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: #ffffff;
+            text-decoration: none;
+            padding-top: 20px;
+        }
+        
+        .item-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .item-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .item-desc {
+            font-size: 11px;
+            color: #88aadd;
+            margin-top: 5px;
+        }
+        
+        /* INSTRUCTIONS */
+        #instructions {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #88aadd;
+            font-size: 12px;
+        }
+        
+        #instructions span {
+            color: #00d4ff;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body onload="initClock()">
+
+    <!-- HEADER -->
+    <div id="header">
+        <div id="logo">● XMB DASHBOARD</div>
+        <div id="clock">--:--</div>
+    </div>
+
+    <!-- KATEGORI -->
+    <div id="category-bar">
+        <div class="category active" onclick="showCategory('web')">
+            <div class="cat-icon">&#127760;</div>
+            <div class="cat-name">INTERNET</div>
+        </div>
+        <div class="category" onclick="showCategory('media')">
+            <div class="cat-icon">&#127916;</div>
+            <div class="cat-name">MEDIA</div>
+        </div>
+        <div class="category" onclick="showCategory('games')">
+            <div class="cat-icon">&#127918;</div>
+            <div class="cat-name">GAMES</div>
+        </div>
+        <div class="category" onclick="showCategory('tools')">
+            <div class="cat-icon">&#128295;</div>
+            <div class="cat-name">TOOLS</div>
+        </div>
+        <div class="category" onclick="showCategory('social')">
+            <div class="cat-icon">&#128172;</div>
+            <div class="cat-name">SOCIAL</div>
+        </div>
+    </div>
+
+    <!-- ITEMS CONTAINER -->
+    <div id="items-container">
+        
+        <!-- INTERNET -->
+        <div id="web" class="item-row active">
+            <table class="items-table">
+                <tr>
+                    <td class="item-box">
+                        <a href="https://www.google.com">
+                            <div class="item-icon">&#128269;</div>
+                            <div class="item-title">Google</div>
+                            <div class="item-desc">Search Engine</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://www.youtube.com">
+                            <div class="item-icon">&#127909;</div>
+                            <div class="item-title">YouTube</div>
+                            <div class="item-desc">Video Streaming</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://www.reddit.com">
+                            <div class="item-icon">&#128240;</div>
+                            <div class="item-title">Reddit</div>
+                            <div class="item-desc">Forum</div>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="item-box">
+                        <a href="https://drive.google.com">
+                            <div class="item-icon">&#9729;</div>
+                            <div class="item-title">Drive</div>
+                            <div class="item-desc">Cloud Storage</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://mail.google.com">
+                            <div class="item-icon">&#9993;</div>
+                            <div class="item-title">Gmail</div>
+                            <div class="item-desc">Email</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://maps.google.com">
+                            <div class="item-icon">&#128506;</div>
+                            <div class="item-title">Maps</div>
+                            <div class="item-desc">Navigation</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- MEDIA -->
+        <div id="media" class="item-row">
+            <table class="items-table">
+                <tr>
+                    <td class="item-box">
+                        <a href="https://open.spotify.com">
+                            <div class="item-icon">&#127911;</div>
+                            <div class="item-title">Spotify</div>
+                            <div class="item-desc">Music</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://www.netflix.com">
+                            <div class="item-icon">&#127871;</div>
+                            <div class="item-title">Netflix</div>
+                            <div class="item-desc">Movies</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://www.twitch.tv">
+                            <div class="item-icon">&#127909;</div>
+                            <div class="item-title">Twitch</div>
+                            <div class="item-desc">Live Stream</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- GAMES -->
+        <div id="games" class="item-row">
+            <table class="items-table">
+                <tr>
+                    <td class="item-box">
+                        <a href="https://www.chess.com">
+                            <div class="item-icon">&#9822;</div>
+                            <div class="item-title">Chess</div>
+                            <div class="item-desc">Online Chess</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://kahoot.it">
+                            <div class="item-icon">&#10067;</div>
+                            <div class="item-title">Kahoot</div>
+                            <div class="item-desc">Quiz Game</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://boardgamearena.com">
+                            <div class="item-icon">&#127922;</div>
+                            <div class="item-title">BGA</div>
+                            <div class="item-desc">Board Games</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- TOOLS -->
+        <div id="tools" class="item-row">
+            <table class="items-table">
+                <tr>
+                    <td class="item-box">
+                        <a href="https://www.notion.so">
+                            <div class="item-icon">&#128221;</div>
+                            <div class="item-title">Notion</div>
+                            <div class="item-desc">Notes</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://github.com">
+                            <div class="item-icon">&#128187;</div>
+                            <div class="item-title">GitHub</div>
+                            <div class="item-desc">Code</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://www.canva.com">
+                            <div class="item-icon">&#127912;</div>
+                            <div class="item-title">Canva</div>
+                            <div class="item-desc">Design</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SOCIAL -->
+        <div id="social" class="item-row">
+            <table class="items-table">
+                <tr>
+                    <td class="item-box">
+                        <a href="https://web.whatsapp.com">
+                            <div class="item-icon">&#128172;</div>
+                            <div class="item-title">WhatsApp</div>
+                            <div class="item-desc">Chat</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://twitter.com">
+                            <div class="item-icon">&#128038;</div>
+                            <div class="item-title">Twitter</div>
+                            <div class="item-desc">Social</div>
+                        </a>
+                    </td>
+                    <td class="item-box">
+                        <a href="https://discord.com/app">
+                            <div class="item-icon">&#127918;</div>
+                            <div class="item-title">Discord</div>
+                            <div class="item-desc">Gaming Chat</div>
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div id="instructions">
+        <span>MOUSE/POINTER</span> Select 
+        <span>CROSS &#10006;</span> Open 
+        <span>CIRCLE &#9711;</span> Back
+    </div>
+
+    <!-- JAVASCRIPT SEDERHANA - Kompatibel PS3 -->
+    <script type="text/javascript">
+        // CLOCK
+        function updateClock() {
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            if (minutes < 10) minutes = '0' + minutes;
+            var timeString = hours + ':' + minutes;
+            
+            var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            var dateString = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
+            
+            document.getElementById('clock').innerHTML = timeString + ' | ' + dateString;
+        }
+        
+        function initClock() {
+            updateClock();
+            setInterval(updateClock, 60000);
+        }
+        
+        // CATEGORY SWITCHING
+        function showCategory(catName) {
+            // Hide all categories
+            var cats = document.getElementsByClassName('category');
+            for (var i = 0; i < cats.length; i++) {
+                cats[i].className = 'category';
+            }
+            
+            // Hide all item rows
+            var rows = document.getElementsByClassName('item-row');
+            for (var i = 0; i < rows.length; i++) {
+                rows[i].className = 'item-row';
+            }
+            
+            // Show selected
+            event.currentTarget.className = 'category active';
+            document.getElementById(catName).className = 'item-row active';
+        }
+    </script>
+
+</body>
+</html>
